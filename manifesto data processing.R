@@ -5,6 +5,7 @@
 
 library(tidyverse)
 library(manifestoR)
+library(tidytext)
 
 # set api key
 # NOTE: an API key is required to run manifestoR functions. API key should be saved in a text file and
@@ -24,18 +25,94 @@ countries <- as.list(mp %>% distinct(countryname))
 
 ne <- mp_corpus(countryname == "Netherlands" & edate > as.Date("2000-01-01"))
 
-head(content(ne[[1]]))
+head(content(ne[[1]])) %>% 
 
 ne <- mp_corpus_df_bilingual(countryname == "Netherlands" & edate > as.Date("2000-01-01"))
 
-test <- mp_corpus_df_bilingual(countryname %in% c(countries$countryname) & 
+
+# download every country after 2015
+
+mp_main <- mp_corpus_df_bilingual(countryname %in% c(countries$countryname) & 
                                  edate > as.Date("2015-01-01"))
 
+mp_main %>% write_csv("manifestos post-2015.csv")
 
-test %>% 
+mp_main %>% 
   mutate(text_en = str_replace_all(text_en, "[[:punct:]]", "")) %>% 
-  mutate(dg = if_else(grepl("degrowth|de-growth|postgrowth|post growth|post-growth", text_en, ignore.case = T),1,0)) %>% 
-  filter(dg == 1) %>% View()
+  mutate(dg = if_else(grepl("degrowth|de-growth|postgrowth|post growth|post-growth", text_en, ignore.case = T),1,0)) %>%
+  mutate(ag = if_else(cmp_code == 416.1, 1, 0)) -> mp_ext
+
+mp_ext %>% filter(ag == 1) -> retrieve_frame
+
+retrieve_frame %>% 
+  distinct(party)
+
+# so some 100 anti-growth party manifestos to retrieve
+
+ag_ext <- mp_corpus(retrieve_frame, translation = "en")
+
+ag_ext %>% tidy() -> ag_tidy
+
+# flag degrowth
+
+ag_tidy %>% 
+  mutate(text = str_replace_all(text, "[[:punct:]]", "")) %>%
+  mutate(degrowth = if_else(grepl("degrowth|de-growth", text, ignore.case = T), 1, 0)) %>% 
+  filter(degrowth == 1)
+
+### hmmm getting different degrowth flags for the different retrieval methods. Maybe try to retrieve all first instead
+
+mp_ext -> retrieve_all
+
+all_ext <- mp_corpus(retrieve_all)
+
+all_ext_en <- mp_corpus(retrieve_all, translation = "en")
+
+all_ext_en %>% 
+  tidy() %>%
+  rename("text_eng" = "text") -> all_ext_en
+
+all_ext %>% 
+  tidy() %>%
+  left_join(all_ext_en) -> joined_mp
+
+degrowth_string <- c("degrowth|de-growth|postgrowth|post growth|post-growth|Décroissance|Decroissance|decrecimiento|Decrescita|Postwachstum|Entwachsen")
+
+# define search strings
+
+base <-  c("degrowth|de-growth|postgrowth|post growth|post-growth")
+
+french <- c("Decroissance")
+spanish <- c("decrecimiento")
+italian <- c("Decrescita")
+swedish <- c("nerväxtstudier|nervaxtstudier")
+portuguese <- c("Decrescimento")
+greek <- c("Apoanáptyxi|Apoanaptyxi|Apomegéthynsi|Apomegethynsi")
+norwegian <- c("Vekstfri")
+finnish <- c("Kohtuus") # maybe? this translates to "equity" so need to double-check these
+
+
+combined <- paste(base, french, spanish, italian, swedish, portuguese, greek, norwegian, finnish, sep = "|")
+
+
+joined_mp %>% 
+  mutate(degrowth = case_when(
+    grepl(combined, text, ignore.case = T) ~ 1,
+    grepl(combined, text_eng, ignore.case = T) ~ 1,
+    grepl(combined, title, ignore.case = T) ~ 1,
+    .default = 0)
+  ) -> joined_dg
+
+joined_dg %>% 
+  filter(degrowth == 1)
+  
+
+
+### To do: 
+# compare some cases of researched degrowth manifestos against cmp data
+# figure out a way to process the actual party platform
+
+### some summary statistics
 
 
 
