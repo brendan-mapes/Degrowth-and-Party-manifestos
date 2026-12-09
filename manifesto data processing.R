@@ -17,6 +17,10 @@ mp_setapikey("C:\\Users\\mapes\\OneDrive\\Desktop\\UIowa\\Projects\\API Keys\\ma
 
 mp <- mp_maindataset()
 
+# brm 12/2/2026 - API/website was down so the good folks at WZB sent me the bulk data instead. 
+
+mp <- read_csv("MPDataset_MPDS2026a.csv")
+
 # create country name list
 
 countries <- as.list(mp %>% distinct(countryname))
@@ -36,6 +40,8 @@ mp_main <- mp_corpus_df_bilingual(countryname %in% c(countries$countryname) &
                                  edate > as.Date("2015-01-01"))
 
 mp_main %>% write_csv("manifestos post-2015.csv")
+
+mp_main <- read_csv("manifestos post-2015.csv")
 
 mp_main %>% 
   mutate(text_en = str_replace_all(text_en, "[[:punct:]]", "")) %>% 
@@ -88,8 +94,9 @@ italian <- c("Decrescita")
 swedish <- c("nerväxtstudier|nervaxtstudier")
 portuguese <- c("Decrescimento")
 greek <- c("Apoanáptyxi|Apoanaptyxi|Apomegéthynsi|Apomegethynsi")
-norwegian <- c("Vekstfri")
+#norwegian <- c("Vekstfri") - taking this out, norway does not appear in harmonized EU data after the early 1990s
 finnish <- c("Kohtuus") # maybe? this translates to "equity" so need to double-check these
+german <- c("Postwachstum|Wachstumsrücknahme")
 
 
 combined <- paste(base, french, spanish, italian, swedish, portuguese, greek, norwegian, finnish, sep = "|")
