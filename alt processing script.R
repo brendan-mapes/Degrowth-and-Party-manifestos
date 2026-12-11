@@ -5,6 +5,7 @@
 library(tidyverse)
 library(haven)
 library(readxl)
+library(stringi)
 
 # read in data
 
@@ -42,7 +43,10 @@ corpus %>%
 
 # get proportion of anti-growth parties over time
 
-corpus_filt %>% 
+corpus %>% 
+  mutate(year = str_sub(date, start = 1L, end = 4L)) %>% 
+  mutate(year = as.numeric(year)) %>% 
+  filter(year>=1980) %>% 
   mutate(ag = if_else(cmp_code == 416.1, "yes", "no")) %>%
   distinct(year, party_id, ag) %>% 
   group_by(year, ag) %>%
@@ -53,9 +57,13 @@ corpus_filt %>%
   scale_fill_brewer(palette = "Paired") +
   theme_minimal() +
   labs(fill = "Anti-Growth?") +
-  ylab("Number of party manifestos")
+  #scale_x_discrete(guide = guide_axis(angle = 45)) +
+  ylab("Number of party manifestos
+       ") +
+  ggtitle("European Party Manifestos",
+          "For (eventual) EU member states")
 
-ggsave("Anti-growth manifestos over time.png", height = 4, width = 6, units = "in", dpi = "retina")
+ggsave("Anti-growth manifestos over time.png", height = 5, width = 8, units = "in", dpi = "retina")
   
 
 ## tag degrowth subset of ag
@@ -67,6 +75,11 @@ clanglist %>%
   pivot_longer(term_1:term_8, names_to = "drop", values_to = "term") %>% 
   distinct(term) %>% 
   filter(!is.na(term)) -> clanginter
+
+# brm 12/8/2026 - incorporate the latin version below into the workflow
+
+clanginter %>% 
+  mutate(term_latin = stri_trans_general(term, "Any-Latin; Latin-ASCII")) -> clanginter
 
 c(clanginter$term) %>% paste(., collapse = "|") -> lang_key
 
@@ -80,6 +93,8 @@ corpus_filt %>%
     grepl(combined_key, text, ignore.case = T)|
     grepl(combined_key, text_en, ignore.case = T), "yes", "no")) %>% 
   filter(ag == "yes") -> corpus_dg
+
+corpus_dg %>% write_csv("corpus_dg.csv")
 
 # add dg parties
 
@@ -103,9 +118,12 @@ fig1 %>%
   scale_fill_brewer(palette = "Paired") +
   theme_minimal() +
   labs(fill = "Party Type") +
-  ylab("Number of party manifestos")
+  ylab("Number of Parties") +
+  scale_x_discrete(guide = guide_axis(angle = 45)) +
+  ggtitle("EU member State Political Parties",
+          "By orientation")
 
-ggsave("degrowth and antigrowth manifestos over time.png", height = 4, width = 6, units = "in", dpi = "retina")
+ggsave("degrowth and antigrowth manifestos over time.png", height = 5, width = 8, units = "in", dpi = "retina")
 
 
 # get n 
