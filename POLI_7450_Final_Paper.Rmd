@@ -1,0 +1,134 @@
+---
+title: "Public Opinion and Degrowth Political Expressions: A small-n comparative case study"
+author: "Brendan Mapes"
+date: "12/18/2026"
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    number_sections: false
+---
+
+
+# Abstract:
+
+# Introduction
+
+“Growth-critical” ideas – a wide umbrella of intellectual threads that include post-growth, de-growth, and post-development - have been increasingly reflected in the attitudes of both specialized academics and the general public (Drews, Savin, and van den Bergh 2019; Earth4All 2024; King, Savin, and Drews 2023; Krpan et al. 2025; Odoxa 2020; Paulson and Büchs 2022). “Degrowth” is one particular position under this umbrella, and orients specifically around the idea that 1) a reduction in material throughput is necessary to keep the earth within safe boundary conditions for human survival and flourishing, and 2) that managed reduction of material throughput must take place primarily in the global north, in order to take into account distributional justice and global equity concerns (Hickel 2021; Kallis et al. 2025). In its current political-intellectual incarnation, degrowth largely represents a global north, European, and industrialized country perspective towards management of the global commons, despite drawing on a wider variety of academic, political, and social traditions grounded in ecological economics (Daly 2012; Georgescu-Roegen 1971); critiques of Western development models (Abazeri 2022; Dengler and Lang 2022; Escobar 2011, 2015); as well as non-western social and political movements that have longer historical roots (see e.g. Demaria, Kallis, and Bakker 2019 for a partial overview).
+
+The circulation of growth-critical ideas have benefitted from the two-pronged advancement of global economic crises (Reitz and Jörke 2021) and global environmental crises (Richardson et al. 2023; Rockström et al. 2009; Steffen et al. 2015) over the 21st century. But despite the increased uptake of growth-critical ideas in the general public and academic circles, these ideas face barriers to adoption and translation in political and policy circles (van den Bergh 2011; Buch-Hansen 2018). This article seeks to put this disjunct between public opinion and political action around post-growth ideologies in conversation with literature from comparative public opinion that discusses the conditions under which political responsiveness to public opinion take place.
+
+The article is organized as follows. First, a discussion of the morphology of degrowth and post-growth is undertaken so as to situate these ideas within their particular social context. Second, existing evidence on the public support and political barriers for degrowth movements are discussed, with particular attention to the European context. Third, a theory of degrowth political uptake is outlined with respect to the particular electoral incentives and conditions that post- and degrowth-empathetic political parties face when choosing to explicitly align themselves with such principles. Fourth, a comparative small-n quantitative analysis is undertaken in order to explore the implications for the hypothesis that political uptake of growth-critical ideas are responsive to public opinion. An overview and discussion of the results from the empirical analysis is undertaken in order to highlight relevant lessons for the growth-critical political landscape in Europe.
+
+## Post-Growth attitudes
+
+Growth-skeptical attitudes are not a new phenomenon. Early growth-skeptical attitudes tended to center perceived pressures from population growth, with perhaps the most (in)famous and modernly-cited example being Thomas Malthus’ 1798 Essay on the “Principle of Population” (Malthus 1798, 1999). An early review by Welling (1888) detailed population-centered growth skeptical attitudes across the writings of Plato, Montesquieu, Adam Smith, Ortes and others. These early attitudes tended to reflect both an economically-motivated concern with the relationship between the balance of food supply and population growth as well as racist and classist attitudes towards a perception of over-fertility among the “inferior ranks of people” (Smith 1895, p. 269).
+
+The long shadow of these perspectives entered the crucible of 1960s and 70s public discourse with a wave of popularization of environmental and ecological linkages to the growth question. While the public success of Paul Erlich’s *The* *Population Bomb *(Ehrlich 1970)* *and Garrett Hardin’s *The Tragedy of the Commons *(Hardin 1968)* *hailed the revitalization of the population-centered perspective, Rachel Carson’s *Silent Spring** *(Carson 1962, 1982)* *and the Club of Rome’s *Limits to Growth* study (Meadows et al. 1972) served to fuse these perspectives towards a more publicly-accessible ecologism. At the same time, work from within the ecological economics tradition laid the groundwork for a conversational shift away from the “human population” problem towards the “economic growth” problem (Daly 1977, 2012; Georgescu-Roegen 1971).
+
+The modern incarnations of the post-growth movement in Europe largely (though not entirely – see e.g. Revolutionary Degrowth Group, 2025 on right-wing co-optation) respond to Galtung’s (1973) critique of the *Limits to Growth* study – primarily, that the problems presented by European perspectives of ecologism were important and relevant, but the social and political dynamics and conditions associated with these realities were given short shrift. Internal rivalries and arguments aside, ‘post-growthers’ have largely run with Galtung’s critique. A wave of more recent scholarship concerning the quantification of planetary-scale safe operating boundaries for humanity (Richardson et al. 2023; Rockström et al. 2009; Steffen et al. 2015) has led to concomitant reimagining of what human flourishing within those boundaries might look like (Hickel 2019; Kallis et al. 2025; Raworth 2017). These perspectives tend to center redistributive justice-oriented approaches, in contrast with top-down population-control approaches espoused by 20th century works dedicated to the same problems.
+
+It should be noted that though these perspectives are relatively new for the European industrialized contexts, their perspectives are in many ways complementary to several non-western ontologies illustrated and expressed in e.g. Ubuntu (Ewuoso and Hall 2019), Buen Vivir (Gudynas 2011), and ayllu (Fernández 2017), or Zapatismo (Little 2022). While less-frequently expressed as a combined sociopolitical-ecological politics in the European context (as compared to Zapatismo, for instance), European ecologism has more recently evolved in this direction. Modern European environmental discourse is represented (illustratively) on one hand by the largely technocratic but environmentally-minded Green Growth policy frameworks (Jacobs 2013) championed by institutions such as the OECD, and direct action civil disobedience campaigns against fossil infrastructure and extraction by groups such as Ende Gelände, Extinction Rebellion, and Last Generation on the other (Haubner 2026). Sitting at the somewhat awkward interstices between policy-engagement and climate and distributional justice movements sits the mass of the modern European post-growth movement and its more radical “degrowth” counterpart.
+
+## Degrowth politics in Europe
+
+Degrowth as a coherent political movement and academic discipline has found increased relevance in the wake of the global financial crisis of 2008/9 and the disappointing pace of global emissions reduction under the Paris Agreement framework (van den Bergh 2011; Reitz and Jörke 2021). Degrowth’s core idea is that a reduction in material throughput is necessary to manage planetary ecological limits and achieve global emissions reductions (Hickel 2021). Global economic activity is largely throughput-driven, and where there are cases of industrialized activity that have “decoupled” in a relative sense from material throughput – either via increasing efficiency of primary energy use or offshoring upstream and downstream externalities – ‘absolute’ decoupling of economic growth from throughput is exceedingly rare (Haberl et al. 2020). The Degrowth perspective holds then that if material throughput and economic growth are inseparable, than it is inclement for achieving sustainable planetary conditions to conduct managed transition away from growth-oriented economic activity. This perspective differs from the Malthusian approach to population control in that the degrowth and post-growth intellectual movements are preoccupied with identifying plausible spaces of human flourishing within ecological limits, primarily via large-scale redistribution of wealth and resources from ‘overconsumptive’ regions in the global north to ‘underconsumptive’ regions in the global south.
+
+Though they attempt to be both policy-oriented and justice-centered, degrowth and post-growth approaches have struggled in terms of policy cohesion and political traction (van den Bergh 2011; Buch-Hansen 2018). The meeting point of rubber and road on degrowth *policy* often displays discontinuity between academic degrowth communities and social movement degrowth communities. An analysis by Cosme, Santos, and O’Neill (2017) describes the degrowth policy universe as one, perhaps surprisingly, with focus on top-down strategies for managed economic transition that are more technocratically similar to the mainstream green growth policies favored by European green liberals. In a followup study, Fitzpatrick, Parrique, and Cosme (2022) explore a wider universe of literature and identify 530 distinct policy proposals and 380 policy instruments organized under 13 distinct themes, highlighting both the diversity and energy of recent degrowth scholarship, as well as the decidedly non-parsimonious character of its output. Van den Bergh (2011) discusses this as the “many meanings” problem of degrowth, which, in their estimation, evidence that degrowth is “bound to remain an ambiguous concept which will create confusion rather than contribute to a clear and constructive debate about environmental policy” (p. 889). Buch-Hansen (2018) echoes this point, noting that while degrowth perspectives provide a roadmap for the kind of deep socio-economic change that may be needed to solve global ecological issues, it has so far had “negligible impact on the functioning of the wider economic system” (p. 157).
+
+Degrowth’s limited political impact stands in contrast to its increasingly positive treatment in European public opinion. Paulson and Büchs (2022) conduct a study using 2017 data from the European Values Survey and report that over 60% of respondents support post-growth. While this level of support is significant, it is also the strongest at higher levels of income and education, and weakest among the youngest respondent category, evidencing challenges for translation into political support. A large public opinion survey conducted by Earth4All (2024) also found that between 59%-69% of EU respondents favored economies that prioritized health, wellbeing, and protection of the natural environment over economies that focus on increasing wealth. Similarly, a 2020 survey by the French polling firm Odoxa found that 67% of French respondents held favorable views of degrowth positions (Odoxa 2020). The increasing sympathy towards degrowth attitudes in the general public is also reflected in the broader academic community of sustainability scientists. King, Savin, and Drews (2023) conduct a survey of 789 climate mitigation researchers and found that 28% of respondents had opinions explicitly favoring degrowth, with an additional 45% of respondents having more general growth-agnostic attitudes (as opposed to the remaining 27% of respondents favoring green growth).
+
+## Post-growth preferences and policy response
+
+These results however, belie the notion that degrowth is a salient preference held by the public – many of the surveys and analysis on degrowth preference use quantitative estimation approaches such as latent factor analysis to uncover policy preference, as it is rare that large surveys are conducted which explicitly ask questions about support for degrowth/post-growth. This, as remarked on by van Den Bergh and Buch-Hansen, may be a stumbling block to policy responsiveness. If attitudes and preferences are latent rather than explicit, they may not translate effectively into sharply-defined demands for public policy to change course.
+
+This proves to be a problem. Verba (1967) reminds us of the distinction between political preference and political participation. Public preferences must be actively communicated in order for policy to respond. If degrowth/post-growth preferences are merely latent ones, this likely influences the degree to which members of the public classify or identify their preferences with degrowth ideas, which would have a subsequent effect on the likelihood that they might actively participate in expressing those preferences politically. Although Verba’s account allows for expression of general discontent to be representative of communication of preference, this poses some challenges in a high-dimensional policy space such as that where degrowth sits. Verba highlights policy complexity as a potential confounding factor participation, and we can see this evidenced in the degrowth case. In their analysis of both general public and specialized academic opinion on degrowth among respondents in Spain, Drews, Savin, and van den Bergh (2019) find that respondents expressing degrowth perspectives in the academic community had a preferred GDP growth rate of around 0 or less, while degrowth-sympathetic respondents from the general public had preferred growth rates of around 2.5%, evidencing a breakdown in the expression of coherent degrowth policy preference between holders of specialized technical knowledge and those without.
+
+Miller and Stokes (1963) situate policy responsiveness within the context of representative democracy, and argue that congressional behavior (and thus implicitly, policy responsiveness) in the US context is mediated through both accurate perceptions by representatives of constituents’ policy preferences, as well as representatives’ own alignment with or against those perceived preferences.
+
+Accurate perceptions of constituents opinions are easier when opinion is more salient. Page and Shapiro (1983) note that the degree of responsiveness of policy to public opinion is conditioned by issue salience, and have a discussion of the (rough) measurement of salience being approximated by the proportion of respondents that give an agnostic answer to a survey question. This is especially relevant for assessing degrowth salience, as most survey studies tend to lump both “agrowth” – or growth agnostic attitudes – with more explicit degrowth attitudes under a wider “post-growth” umbrella. Page and Shapiro’s commentary on salience should thus give us pause in considering that agrowth and degrowth attitudes are measuring explicit issue-congruence just because they contrast with “pro-growth”. Importantly, if policy responsiveness is conditioned by salience, than we would not expect it not to have much of an effect on growth policy if majority public opinion is growth-agnostic.
+
+Much of this literature builds on the implicit notion that the effect of public opinion on policy outcomes is mediated through political representation. The public expresses their opinion, their opinion is considered (or not) by political representatives, and policy change is accomplished via active policymaking from representatives or electoral turnover (Powell Jr 2004; Stimson, MacKuen, and Erikson 1995). However, other scholarship contests the view that parties are automatically responsive to shifts in public opinion.
+
+O’Grady and Abou-Chadi (2019) examine European political party responsiveness to public opinion across 26 countries and find little evidence to suggest that parties meaningfully move their policy positions in response to changes in public opinion. Commenting on their own analysis however, they leave open the question of whether party position change functions less on a short-term basis and more on a longer-term basis as party positions reach a critical mass of issue discontinuity with public opinion. Fioritti (2026) finds the opposite effect with respect to environmental issues, analysing party responsiveness to opinion over 32 countries between 1973-2019. Importantly for the degrowth context, Fioritti finds that the responsiveness of political parties to public opinion is contingent upon positive economic growth.
+
+Both Abou-Chadi (2018) and Spoon and Klüver (2014) find evidence that policy responsiveness among parties is mediated by electoral context. Abou-Chadi’s insight is particularly relevant for the degrowth context, where they find that as a party’s electoral competitiveness increases, that party tends to become more responsive to the policy preferences of the public as a whole, rather than narrowly responsive to their party supporters. This evidences a kind of break-in process for political movements characterized by diffuse salience. Parties with large vote shares may plausibly and defensively be seen as responding to some but not all of the diffuse issues represented by a high-dimensional political movement like degrowth, and if an individual’s degrowth-sympathy is *latent* rather than *explicit*, they may be satisfied with such a degree of limited responsiveness, and favor parties that are more successful but less-closely represent their full set of latent preferences. This would raise issues on supply-side of political representation, as smaller parties that more explicitly represent diffuse and latent policy preferences may struggle to capture the vote share needed in order to advance their political agendas.
+
+## Current degrowth representation in across European political systems
+
+The current reality of party affiliation with degrowth policy in the European context illustrates this issue. FIGURE XYZ below displays the proportion of parties with “anti-growth” content in their party manifestos by year, as coded by the Manifesto Research on Political Representation database (MARPOR; Lehmann et al. 2025).
+
+```{r figure-1, echo=FALSE, fig.cap="Proportion of party manifestos with anti-growth content by year"}
+
+```
+
+Since 2010, parties with anti-growth language in their manifestos have represented a small share of the total electoral environment. This might not be as small as we would first expect, however this is almost certainly due to coding criteria that allows for a manifesto to be coded as endorsing an anti-growth economy if it makes positive references to economic orientations that organize around objectives other than growth (e.g. “wellbeing economies, etc.). Regardless, the MARPOR data captures the uptick in political representation of anti-growth perspectives post-2008 that we might expect if political representation were sensitive to the positive swing in degrowth attitudes after the 2008 financial crisis.
+
+Fioritti (2026) discusses shortcomings with the MARPOR policy coding schema in disaggregating degrowth manifesto adoption. They solve for the issue by combining MARPOR codes on anti-growth and environmental protection to approximate a degrowth orientation. However, Kallis, Mastini, and Zografos (2024) in their study of the policy orientations of a subset of MEPs in the parliamentary Intergroup on the Green New Deal illustrate a shortcoming in this approach. In their study, they found a distinct latent classification in discourse among members that is divisible into “Post-Growth Deal”, “Ecosocialist Green Deal”, and “Liberal Green Deal” dimensions. Each could plausibly be included in the combined classification used by Fioritti because of the anti-growth code’s inclusion of “alternative” economies.
+
+In order to approximate a more consistent indicator of a degrowth-sympathetic manifesto, I compile a multilingual dictionary of terms that are heavily-related to relevant degrowth movement for a particular country-context. A list of these terms can be found in Appendix A. I then use these terms (post-transliteration and romanization) to perform basic string-matching across the subset of manifesto corpora coded as “anti-growth” in the MARPOR database, and tag manifestos with matches as degrowth-oriented. While this represents a relatively basic coding schema, because we are ensuring that degrowth-tagged manifestos must have already been coded as “anti-growth” in the MARPOR database, we are partially-insulated against cases where, e.g., degrowth terminology would be used in a manifesto in order to criticize an opponent party across the political spectrum.
+
+In total, 10 party manifestos associated with parties across Belgium, Spain, Portugal, Bulgaria, and Slovakia are identified as having “degrowth-related” manifestos across the MARPOR corpus. FIGURE XYZ displays the updated breakdown of post-2010 manifesto growth orientations across “pro-growth”, “anti-growth”, and “degrowth” classifications, reflecting the relative rarity of parties choosing to explicitly align with degrowth politics.
+
+```{r figure-2, echo=FALSE, fig.cap="Post-2010 manifesto growth orientations"}
+
+```
+
+What drives parties to either align with more “latent” anti-growth positions or more “explicit” degrowth positions? In order to understand whether political parties are responsive to constituent preferences for degrowth-oriented policies, we must first examine whether degrowth preferences are salient and coherent among the public. The following sections turn to an exploratory analysis attempting to examine whether degrowth preferences are coherent represented in the publics through a small-n comparative case analysis of Spain, Portugal, Bulgaria, and Slovakia. This set of countries represent a coherent case comparison because 1) they are countries where degrowth-sympathetic party manifestos have been identified; 2) they represent variation in their historical context and present macroeconomic context, and 3) while all four are in some way “peripheral” EU contexts, Spain and Portugal are founding EU members that suffered from the eurozone crisis, while Bulgaria and Slovakia joined the EU later, and structurally peripheral in terms of their relationship to industrial production within the EU system.
+
+## Analysis
+
+In order to determine the salience of public preference for degrowth across the four country contexts, I focus mainly on two questions from the ISSP 2010 survey wave:
+
+1. “How much do you agree or disagree with each of these statements?; (Please tick one box on each line.): Economic growth always harms the environment.”
+
+2. “How much do you agree or disagree with each of these statements?; (Please tick one box on each line.): The earth simply cannot continue to support population growth at its present rate”
+
+I focus on these two questions as they represent plausible political cleavages that are illustratively helpful in classifying public opinion in ways relevant to the current analysis, as displayed in FIGURE XYZ.
+
+```{r figure-3, echo=FALSE, fig.cap="Political typology of growth and environment attitudes"}
+
+```
+
+# Appendix A
+
+Table 1: Degrowth Search Terms by Country Context
+
+For MARPOR manifesto classification coding
+
+| Country | Degrowth terms |
+|:--|:--|
+| France | Decroissance |
+| Belgium | ontgroei |
+| The Netherlands | ontgroei |
+| Germany | Postwachstum; Wachstumsrücknahme |
+| Italy | Decrescita |
+| Luxembourg | Réduktioun vum Wuesstem; Wuesstemsoffbau |
+| Denmark | afvækst; modvækst |
+| Ireland | degrowth |
+| Great Britain | degrowth |
+| Northern Ireland | degrowth |
+| Greece | Apoanáptyxi; Apoanaptyxi; Apomegéthynsi; Apomegethynsi |
+| Spain | decrecimiento |
+| Portugal | Decrescimento |
+| Finland | Kohtuus |
+| Sweden | nerväxtstudier; nervaxtstudier |
+| Austria | Postwachstum |
+| Cyprus (Republic) | Αποανάπτυξη |
+| Czech Republic | nerůst |
+| Estonia | tasaareng |
+| Hungary | nemnövekedés; jólét gazdasági növekedés nélkül |
+| Latvia | neaugsme |
+| Lithuania | neaugimas; Ekonominis neaugimas; neaugimo ekonomika |
+| Malta | degrowth |
+| Poland | dewzrost; postwzrost |
+| Slovakia | nerast |
+| Slovenia | odrast; Nerast; trajnostna nerast; Bezrast |
+| Bulgaria | Ayliak; Айляк |
+| Romania | descreștere; decreștere; decreștere economică; Economie post-creștere |
+| Turkey | küçülme; büyümeme |
+| Croatia | odrast |
+| Macedonia | Дигроут; digrout; Одраст; Пост-раст |
+| Montenegro | odrast; post-rast |
+| Iceland | afvöxtur; Skipulagður samdráttur |
+
