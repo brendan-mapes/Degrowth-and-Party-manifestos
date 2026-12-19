@@ -10,6 +10,9 @@ library(countrycode)
 library(gt)
 library(gtsummary)
 library(flextable)
+library(GJRM)
+library(modelsummary)
+library(VGAM)
 
 # read in data
 
@@ -147,9 +150,13 @@ mp %>%
 dg_party_list
 
 mig %>% 
-  filter(country_source %in% c("BG", "ES", "PT", "BE", "SK")) %>% 
+  filter(country_source %in% c("BG", "ES", "PT", "SK"),
+         str_sub(country_year, start = -4L, end = -1L) == "2010",
+         survey == "ISSP") %>% 
   filter(!is.na(g_ep_popu),
          !is.na(g_ee_impa)) -> mig_filt
+
+
 
 # first step - cross-tab of popu and impa (1 = agree strongly for each)
 
@@ -184,16 +191,102 @@ ct_country  %>%
   flextable::save_as_docx(path = "strata_table.docx")
 
 
-## look at a faceted scatterplot
 
 
-
-### 
-
-
-
+### recode mig data - maybe start by coding the opinion positions as 
+# degrowth/not-degrowth on each item and run a bivariate probit using the other survey items as predictors for 
+# both responses to see if they share error correlation. Separately for each country
 
 
+mig_filt %>% 
+  mutate(
+    degrowth_impa = case_when(g_ee_impa %in% c(1,2) ~ 1, .default = 0),
+    degrowth_popu = case_when(g_ep_popu %in% c(4,5) ~ 1, .default = 0)
+  ) %>% 
+  mutate( # reverse polarity of several variables to ease interpretation
+    g_ep_effe = 6-g_ep_effe,
+    g_ee_taxi = 6-g_ee_taxi,
+    g_rw_memb = if_else(g_rw_memb == 1, 1, 0)
+  ) -> df1
 
 
+# model 1
+
+
+eq1 <- degrowth_impa ~ g_ep_clai + g_ep_effe + g_ep_impo + g_ee_taxi + g_rw_memb + factor(country_I4NG)
+eq2 <- degrowth_popu ~ g_ep_clai + g_ep_effe + g_ep_impo + g_ee_taxi + g_rw_memb + factor(country_I4NG)
+
+m1 <- gjrm(
+  formula = list(eq1, eq2),
+  data = df1,
+  model = "B",
+  margins = c("probit", "probit")
+)
+
+summary(m1)
+
+get_estimates(m1)
+
+
+m1_sum <- summary(m1)
+
+m1_sum$theta
+m1_sum$CItheta
+
+modelsummary(
+  m1,
+  shape = term + statistic ~ component,
+  stars = TRUE,
+  coef_rename = c(
+    "g_ep_clai" = "Envi. claims accurate",
+    "g_ep_effe" = "Envi. affects my life",
+    "g_ep_impo" = "Envi. protection important",
+    "g_ee_taxi" = "Will pay to protect envi.",
+    "g_rw_memb" = "Member of Envi. group",
+    "(Intercept)" = "Constant"
+  ),
+  group_map = c(
+    "Equation1" = "Econ. growth has Envi. Impact",
+    "Equation2" = "Pop. growth not a threat"
+  ),
+  gof_map = c("nobs", "AIC", "BIC", "logLik"),
+  coef_omit = "country_I4NG|factor\\(country_I4NG\\)",
+  add_rows = data.frame(
+    term = "Error correlation (rho)",
+    `Outcome 1` = sprintf("%.3f", m1_sum$theta),
+    `Outcome 2` = ""
+  )
+)
+
+## coefficient plot of results
+
+est <- get_estimates(m1)
+
+ggplot(
+  est %>% 
+    filter(!grepl("factor", term)) %>% 
+    mutate(component = if_else(component == "Equation1", "Econ Growth Harms Environment", "Population Growth not a Threat")),
+  aes(
+    x = estimate,
+    y = term,
+    color = component
+  )
+) +
+  geom_point(position = position_dodge(width = 0.5)) +
+  geom_errorbarh(
+    aes(xmin = conf.low, xmax = conf.high),
+    height = 0.2,
+    position = position_dodge(width = 0.5)
+  ) +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  labs(
+    x = "Probit Coefficient Estimate",
+    y = NULL,
+    color = "Equation"
+  ) +
+  theme_minimal() +
+  labs(caption = "Model rho = -0.196 / Country-fixed effects used") +
+  theme(plot.caption.position = "plot",
+        legend.position = "top") +
+  labs(color = "Equation")
 

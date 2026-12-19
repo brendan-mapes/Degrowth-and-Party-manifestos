@@ -9,8 +9,124 @@ output:
     number_sections: false
 ---
 
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  warning = FALSE,
+  message = FALSE
+)
+```
 
-# Abstract:
+```{r data-setup, include=FALSE}
+# load libraries
+
+library(tidyverse)
+library(readxl)
+library(haven)
+library(countrycode)
+library(gt)
+library(gtsummary)
+library(flextable)
+library(GJRM)
+library(modelsummary)
+library(VGAM)
+
+# read in data
+
+corpus_filt <- read_csv("corpus_filt.csv",
+                        guess_max = 10000)
+
+mig <- read_rds("ZA9070_v1-1-0.rds")
+
+clanglist <- read_excel("language search terms.xlsx")
+
+base_key <- c("degrowth|de-growth|postgrowth|post-growth")
+clanglist %>% 
+  pivot_longer(term_1:term_8, names_to = "drop", values_to = "term") %>% 
+  distinct(term) %>% 
+  filter(!is.na(term)) -> clanginter
+
+# brm 12/8/2026 - incorporate the latin version below into the workflow
+
+library(stringi)
+
+clanginter %>% 
+  mutate(term_latin = stri_trans_general(term, "Any-Latin; Latin-ASCII")) -> clanginter
+
+c(clanginter$term) %>% paste(., collapse = "|") -> lang_key
+
+paste(c(base_key, lang_key), collapse = "|") -> combined_key
+
+corpus_filt %>% 
+  mutate(text = stri_trans_general(text, "Any-Latin; Latin-ASCII")) %>% 
+  mutate(dg = if_else(
+    grepl(combined_key, text, ignore.case = T)|
+      grepl(combined_key, text_en, ignore.case = T), "yes", "no")) -> corp_dg 
+
+corpus_filt %>% 
+  filter(cmp_code == 416.1) %>% 
+  distinct(year, party_id) %>% 
+  mutate(growth_pos = "anti") -> ag
+
+
+corp_dg %>% 
+  filter(dg == "yes") %>% 
+  distinct(year, party_id) %>% 
+  mutate(dg = "yes") -> dg_key
+
+corpus_filt %>% 
+  distinct(year, party_id) %>% 
+  left_join(dg_key) %>% 
+  left_join(ag) %>% 
+  mutate(dg = if_else(is.na(dg), "no", dg)) %>% 
+  mutate(growth_pos = if_else(is.na(growth_pos), "pro", growth_pos)) %>% 
+  mutate(
+    growth_pos_clean = case_when(
+      growth_pos == "anti" & dg == "no" ~ "anti-growth",
+      growth_pos == "anti" & dg == "yes" ~ "de-growth",
+      .default = "pro-growth"
+    )) -> dgag_key
+
+dgag_key %>% filter(growth_pos_clean == "de-growth") -> dg_list
+
+dg_terms <- read_excel("language search terms.xlsx")
+
+
+corpus_filt %>% 
+  left_join(dg_list) %>% 
+  filter(growth_pos_clean == "de-growth") %>% 
+  distinct(year, party_id, growth_pos_clean) -> filt_key
+
+
+mp <- read_csv("MPDataset_MPDS2026a.csv")
+
+mp %>%
+  distinct(countryname, party, partyname) %>% 
+  left_join(filt_key, by = c("party" = "party_id")) %>% 
+  filter(!is.na(growth_pos_clean)) -> dg_party_list
+
+mig %>% 
+  filter(country_source %in% c("BG", "ES", "PT", "SK"),
+         str_sub(country_year, start = -4L, end = -1L) == "2010",
+         survey == "ISSP") %>% 
+  filter(!is.na(g_ep_popu),
+         !is.na(g_ee_impa)) -> mig_filt
+
+mig_filt %>% 
+  mutate(
+    degrowth_impa = case_when(g_ee_impa %in% c(1,2) ~ 1, .default = 0),
+    degrowth_popu = case_when(g_ep_popu %in% c(4,5) ~ 1, .default = 0)
+  ) %>% 
+  mutate( # reverse polarity of several variables to ease interpretation
+    g_ep_effe = 6-g_ep_effe,
+    g_ee_taxi = 6-g_ee_taxi,
+    g_rw_memb = if_else(g_rw_memb == 1, 1, 0)
+  ) -> df1
+
+
+```
+
+# Abstract 
+Despite being a relatively “fringe” political ideology, degrowth is slowly making its way into more mainstream public discourse on the European continent. Although several studies have evidenced sympathies towards degrowth positions among the general public, the political relevance and impact of this emerging movement remains limited. This article seeks to examine one link in the chain of the public opinion-policy responsiveness model, that of belief coherence. Among the four European country cases studied, I find little evidence for belief coherence around degrowth positions among the attitudes of the general public on issues related to the environment and economic growth. Implications of these findings and pathways forward are discussed.  
 
 # Introduction
 
@@ -18,7 +134,7 @@ output:
 
 The circulation of growth-critical ideas have benefitted from the two-pronged advancement of global economic crises (Reitz and Jörke 2021) and global environmental crises (Richardson et al. 2023; Rockström et al. 2009; Steffen et al. 2015) over the 21st century. But despite the increased uptake of growth-critical ideas in the general public and academic circles, these ideas face barriers to adoption and translation in political and policy circles (van den Bergh 2011; Buch-Hansen 2018). This article seeks to put this disjunct between public opinion and political action around post-growth ideologies in conversation with literature from comparative public opinion that discusses the conditions under which political responsiveness to public opinion take place.
 
-The article is organized as follows. First, a discussion of the morphology of degrowth and post-growth is undertaken so as to situate these ideas within their particular social context. Second, existing evidence on the public support and political barriers for degrowth movements are discussed, with particular attention to the European context. Third, a theory of degrowth political uptake is outlined with respect to the particular electoral incentives and conditions that post- and degrowth-empathetic political parties face when choosing to explicitly align themselves with such principles. Fourth, a comparative small-n quantitative analysis is undertaken in order to explore the implications for the hypothesis that political uptake of growth-critical ideas are responsive to public opinion. An overview and discussion of the results from the empirical analysis is undertaken in order to highlight relevant lessons for the growth-critical political landscape in Europe.
+The article is organized as follows. First, a discussion of the morphology of degrowth and post-growth is undertaken so as to situate these ideas within their particular social context. Second, existing evidence on the public support and political barriers for degrowth movements are discussed, with particular attention to the European context. Third, the discussion is situated within the context of foundational theories of policy responsiveness, with specific attention to degrowth-relevant mediating factors. The implications for degrowth political uptake are outlined with respect to the particular electoral incentives and conditions that post- and degrowth-empathetic political parties face when choosing to explicitly align themselves with such principles. Fourth, a comparative small-n quantitative analysis is undertaken in order to estimate public coherence and salience for degrowth positions, and the implications for the hypothesis that political uptake of growth-critical ideas are responsive to public opinion is considered. An overview and discussion of the results from the empirical analysis is undertaken in order to highlight relevant lessons for the growth-critical political landscape in Europe.
 
 ## Post-Growth attitudes
 
@@ -56,9 +172,26 @@ Both Abou-Chadi (2018) and Spoon and Klüver (2014) find evidence that policy re
 
 ## Current degrowth representation in across European political systems
 
-The current reality of party affiliation with degrowth policy in the European context illustrates this issue. FIGURE XYZ below displays the proportion of parties with “anti-growth” content in their party manifestos by year, as coded by the Manifesto Research on Political Representation database (MARPOR; Lehmann et al. 2025).
+The current reality of party affiliation with degrowth policy in the European context illustrates this issue. Figure 1 below displays the proportion of parties with “anti-growth” content in their party manifestos by year, as coded by the Manifesto Research on Political Representation database (MARPOR; Lehmann et al. 2025).
 
 ```{r figure-1, echo=FALSE, fig.cap="Proportion of party manifestos with anti-growth content by year"}
+
+
+corpus_filt %>% 
+  distinct(year, party_id) %>% 
+  left_join(ag) %>%
+  arrange(party_id, year) %>% 
+  mutate(growth_pos = if_else(is.na(growth_pos), "pro", growth_pos)) %>% 
+  group_by(year, growth_pos) %>% 
+  count() %>% 
+  ggplot(aes(x = year, y = n, fill = growth_pos, group = growth_pos)) +
+  geom_col(position = "stack") +
+  theme_minimal() +
+  ylab("Count of Party Manifestos") +
+  xlab("Year") +
+  scale_fill_brewer(palette = "Paired", direction = -1) +
+  labs(fill = "Growth Position")
+
 
 ```
 
@@ -68,9 +201,21 @@ Fioritti (2026) discusses shortcomings with the MARPOR policy coding schema in d
 
 In order to approximate a more consistent indicator of a degrowth-sympathetic manifesto, I compile a multilingual dictionary of terms that are heavily-related to relevant degrowth movement for a particular country-context. A list of these terms can be found in Appendix A. I then use these terms (post-transliteration and romanization) to perform basic string-matching across the subset of manifesto corpora coded as “anti-growth” in the MARPOR database, and tag manifestos with matches as degrowth-oriented. While this represents a relatively basic coding schema, because we are ensuring that degrowth-tagged manifestos must have already been coded as “anti-growth” in the MARPOR database, we are partially-insulated against cases where, e.g., degrowth terminology would be used in a manifesto in order to criticize an opponent party across the political spectrum.
 
-In total, 10 party manifestos associated with parties across Belgium, Spain, Portugal, Bulgaria, and Slovakia are identified as having “degrowth-related” manifestos across the MARPOR corpus. FIGURE XYZ displays the updated breakdown of post-2010 manifesto growth orientations across “pro-growth”, “anti-growth”, and “degrowth” classifications, reflecting the relative rarity of parties choosing to explicitly align with degrowth politics.
+In total, 10 party manifestos associated with parties across Belgium, Spain, Portugal, Bulgaria, and Slovakia are identified as having “degrowth-related” manifestos across the MARPOR corpus. Figure 2 displays the updated breakdown of post-2010 manifesto growth orientations across “pro-growth”, “anti-growth”, and “degrowth” classifications, reflecting the relative rarity of parties choosing to explicitly align with degrowth politics.
 
 ```{r figure-2, echo=FALSE, fig.cap="Post-2010 manifesto growth orientations"}
+
+dgag_key %>% 
+  group_by(year, growth_pos_clean) %>%
+  count() %>% 
+  ggplot(aes(x = year, y = n, fill = growth_pos_clean, group = growth_pos_clean)) +
+  geom_col(position = "stack") +
+  theme_minimal() +
+  ylab("Count of Party Manifestos") +
+  xlab("Year") +
+  scale_fill_manual(values = c("#1F78B4", "#FF7F00", "#A6CEE3")) + 
+  labs(fill = "Growth Position")
+  
 
 ```
 
@@ -84,11 +229,95 @@ In order to determine the salience of public preference for degrowth across the 
 
 2. “How much do you agree or disagree with each of these statements?; (Please tick one box on each line.): The earth simply cannot continue to support population growth at its present rate”
 
-I focus on these two questions as they represent plausible political cleavages that are illustratively helpful in classifying public opinion in ways relevant to the current analysis, as displayed in FIGURE XYZ.
+I focus on these two questions as they represent plausible political cleavages that are illustratively helpful in classifying public opinion in ways relevant to the current analysis, as displayed in the figure below.
 
-```{r figure-3, echo=FALSE, fig.cap="Political typology of growth and environment attitudes"}
+```{r political-quadrants, echo=FALSE, out.width="85%", fig.align="center"}
+knitr::include_graphics("Slide 16_9 - 1.png")
+```
+
+In the figure above, we can identify the degrowth-relevant quadrant specifically because of the survey question’s emphasis on population growth rather than economic growth. Degrowth perspectives emphasize that aggregate population growth is not the source of pressure on Earth’s ecological boundaries, but rather than unevenly-distributed and throughput-intensive models of economic growth are the source of ecological pressures. Instead, degrowth politics explicitly distinguishes itself from population-pressure understandings of ecological overshoot, which represent more neo-malthusian (or in some incarnations, ecofascist) attitudes towards environmental externalities.  
+The table on the next page displays the response cross-tabulation by country for the two survey items (for both items, 1 = Strongly Agree).
+
+```{r Table-1, echo=FALSE, fig.cap="Cross-tabulations of survey responses by country"}
+
+mig_filt %>% 
+  tbl_strata(
+    strata = country_source,
+    .tbl_fun = ~ .x %>%
+      tbl_cross(
+        row = g_ep_popu,
+        col = g_ee_impa
+      ),
+    .combine_with = "tbl_stack"
+  )
 
 ```
+
+In order to test the political coherence of latent degrowth preferences, I dichotomize each variable to their respective degrowth-relevant position, corresponding to a response of 1 or 2 on g_ee_impa and responses of 4 or 5 on g_ep_popu. I then run a bivariate probit model using the two dichotomized versions of the response variables as the simultaneous DVs. For independent variables, I use survey responses for other items relating to environmental issues in the IN4G harmonized dataset, with polarity of response scale harmonized across the set so that higher values correspond to more environmentally-friendly responses. These covariates and their treatments are displayed below in the table below.
+
+| *Survey Item* | *Definition* | *Format* | *Treatment* |
+|:---|:---|:---|:---|
+| *g_ep_clai* | Many of the claims about environmental threats are exaggerated. | Likert: 1–5<br>Strongly agree = 1 | Polarity reversed, 5 = Environmental claims accurate |
+| *g_ep_effe* | Environmental problems have a direct effect on my everyday life. | Likert: 1–5<br>Strongly agree = 1 | Polarity reversed, 5 = Environmental problems affect my life |
+| *g_ep_impo* | There are more important things to do in life than protect the environment. | Likert: 1–5<br>Strongly agree = 1 | None |
+| *g_ee_taxi* | How willing would you be to pay much higher taxes in order to protect the environment? | Likert: 1–5<br>Very willing = 1 | Polarity reversed, 5 = Very willing |
+| *g_rw_memb* | Are you a member of any group whose main aim is to preserve or protect the environment? | Binary: 1–2<br>2 = No | Reassigned, 1 = Yes, 0 = No |
+
+If degrowth is a coherent political preference among the public respondents in the four countries under study than we would expect that the effect of each of the covariates on the probability of responding in a degrowth-sympathetic manner to each of the outcome response questions would share the same sign and significance across the two equations. Additionally, we would expect that the model rho coefficient would be positive, indicating that any unobserved factors in the model condition the outcome probabilities in the same direction across the two equations. I estimate the bivariate probit model below on the full sample with country-level fixed effects to account for cross-country differences. 
+
+```{r Figure-4, echo=FALSE, fig.cap="Bivariate Probit Results"}
+
+eq1 <- degrowth_impa ~ g_ep_clai + g_ep_effe + g_ep_impo + g_ee_taxi + g_rw_memb + factor(country_I4NG)
+eq2 <- degrowth_popu ~ g_ep_clai + g_ep_effe + g_ep_impo + g_ee_taxi + g_rw_memb + factor(country_I4NG)
+
+m1 <- gjrm(
+  formula = list(eq1, eq2),
+  data = df1,
+  model = "B",
+  margins = c("probit", "probit")
+)
+
+est <- get_estimates(m1)
+
+ggplot(
+  est %>% 
+    filter(!grepl("factor", term)) %>% 
+    mutate(component = if_else(component == "Equation1", "Econ Growth Harms Environment", "Population Growth not a Threat")),
+  aes(
+    x = estimate,
+    y = term,
+    color = component
+  )
+) +
+  geom_point(position = position_dodge(width = 0.5)) +
+  geom_errorbarh(
+    aes(xmin = conf.low, xmax = conf.high),
+    height = 0.2,
+    position = position_dodge(width = 0.5)
+  ) +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  labs(
+    x = "Probit Coefficient Estimate",
+    y = NULL,
+    color = "Equation"
+  ) +
+  theme_minimal() +
+  labs(caption = "Model rho = -0.196 / Country-fixed effects used") +
+  theme(plot.caption.position = "plot",
+        legend.position = "top") +
+  labs(color = "Equation")
+
+
+```
+
+Here we observe neither of these features across the sample. Belief that environmental claims are not exaggerated shares the same polarity of relationship across the two equations, but is insignificant for the probability of agreeing that economic growth always has a negative environmental impact. Belief that environmental problems affect a respondents everyday life are positively and significantly associated with responding that economic growth always has environmental impact, but significantly negatively associated with responding that population growth is not a threat to the planet. Belief that environmental protection is important is negatively and significantly associated with responding that economic growth always has a negative impact on the environment. Finally, the model rho coefficient tracking error correlation between the equations is negative, suggesting that the two positions serve as a belief trade-off space vis-à-vis their relation to other environmental attitudes, rather than a coherent preference that tends to move in tandem. 
+
+# Discussion
+What does this mean for the viability of degrowth political projects and political responsiveness to degrowth attitudes? We have only explored the first part of the public opinion to policy response chain here, so we cannot make any empirical claims about political viability at this stage. We have demonstrated however, that for the sample under study, the policy preferences of the public tend to not cohere distinctively around degrowth positions. This is somewhat surprising, considering that the sample under study includes four out the five total countries that we have coded in the MARPOR data as having parties with political manifestos that represent degrowth-sympathetic viewpoints. Using the ISSP 2010 data does mean that we are positioning the analysis temporally right around the time that degrowth started to become more ‘mainstream’ (although it is still by all accounts a relatively fringe movement), but as we see our first instance of degrowth manifesto adoption in 2014, we might expect increased political salience and coherence of opinion around this time, assuming that party responsiveness is not instantaneous. Relating to earlier discussions around the mediating factors of the political environment and competitiveness, we might also expect that just because publicly-representative attitudes for a population don’t reflect degrowth coherence doesn’t mean that some subset of the population that these parties are more responsive to given their relatively weaker political strength don’t hold coherent preferences that they are communicating to parties in the political environment. An alternative explanation could also be the public responds to party signals around environmental support rather than the other way around. These dynamics are discussed (albeit not for the environmental context) by e.g. Gonthier and Guerra (2023) and Torcal and Mota (2014). More in-depth analysis will be needed in order to explore these initial findings further, including connecting public preference to party manifesto adoptions of degrowth language. 
+
+# Conclusion
+This work provided an exploratory analysis of the public coherence of degrowth support across four European countries that have explicit degrowth representation in their political party system. I find no evidence of general public attitudes that cohere towards degrowth, raising implications for party policy responsiveness. Further analysis is needed in order to confirm the relationship across a broader set of contexts, as well as to link public preference to party responsiveness outcomes, both of which represent important avenues for future work. 
+
 
 # References
 
