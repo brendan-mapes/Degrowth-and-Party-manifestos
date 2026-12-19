@@ -2,8 +2,8 @@
 title: "Public Opinion and Degrowth Political Expressions: A small-n comparative case study"
 author: "Brendan Mapes"
 date: "12/18/2026"
-output:
-  html_document:
+output: 
+  github_document:
     toc: true
     toc_depth: 3
     number_sections: false
